@@ -1,0 +1,19 @@
+{
+  "cartella": "C:\\Users\\User\\Desktop\\Documenti Vari\\varie\\pvt\\Seghevarie\\ELVBuilder_pubblicato\\ELV_Builder_1.1",
+  "modalita": "Sottotitoli + video",
+  "modello": "medium (consigliato)",
+  "lingua": "it",
+  "separa_voce": true,
+  "riusa_sub": true,
+  "traccia_separata": false,
+  "risoluzione": "1920x1080 (YouTube 16:9)",
+  "qualita": "Normale",
+  "dissolvenza": 1.5,
+  "font": "Arial",
+  "font_size": 64,
+  "margine": 70,
+  "colore_testo": "#FFFFFF",
+  "colore_evid": "#FFD400",
+  "stile": "Parola evidenziata",
+  "lingua_ui": "it"
+}

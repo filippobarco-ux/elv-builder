@@ -1,0 +1,240 @@
+ELV BUILDER - EASY LYRIC VIDEO BUILDER - ANLEITUNG
+==================================================
+
+Konzipiert und entwickelt von Ing. Filippo Barco.
+© 2026 Ing. Filippo Barco - freie Software, Lizenz GNU GPL-3.0
+(vollständiger Text in der Datei LICENSE). Bereitgestellt wie besehen,
+ohne Gewährleistung.
+
+Erstellt Karaoke-Untertitel und Lyric-Videos aus einem Song (z. B. von
+Suno heruntergeladen). Läuft unter Windows 10 und 11.
+Sprache der Oberfläche: Italienisch, Englisch, Deutsch - Menü 🌐 unten im
+Fenster (beim ersten Start wird die Windows-Sprache übernommen).
+
+
+INHALT DES ORDNERS
+------------------
+  elv_builder.pyw             das Programm
+  installa_e_avvia.bat        Installation und erster Start
+  LIESMICH_DE.txt             diese Datei (LEGGIMI.txt Italienisch, README_EN.txt Englisch)
+  AVVERTENZE.md               Haftungsausschluss (bitte lesen)
+  LICENSE                     Lizenztext GNU GPL-3.0
+  elv_logo.png                Programmlogo
+  elv_builder.ico             Symbol für die Desktop-Verknüpfung
+  elv_builder_settings.json   (entsteht nach dem ersten Start) deine Einstellungen
+
+
+1. PYTHON INSTALLIEREN (einmal pro PC)
+--------------------------------------
+Wenn Python schon installiert ist, weiter mit Schritt 2.
+
+  1. Gehe auf  https://www.python.org/downloads/
+  2. Klicke auf den gelben Button "Download Python 3.x.x"
+  3. Öffne die heruntergeladene Datei
+  4. WICHTIG: Im ersten Fenster unten das Häkchen setzen bei
+        [x] Add python.exe to PATH
+     Ohne dieses Häkchen findet das Programm Python nicht.
+  5. Klicke auf "Install Now" und warte bis zum Ende
+  6. Falls am Ende "Disable path length limit" erscheint, anklicken
+
+Zur Kontrolle: Eingabeaufforderung öffnen (Windows-Taste, "cmd" tippen,
+Enter) und eingeben:  python --version
+Es muss die Version erscheinen, z. B. "Python 3.13.1".
+
+Falls Python schon ohne PATH installiert war: Installer erneut starten,
+"Modify" wählen, dann "Next", und "Add Python to environment variables"
+ankreuzen.
+
+
+2. ERSTE INSTALLATION DES PROGRAMMS (einmal pro PC)
+---------------------------------------------------
+  1. Das ZIP in einen beliebigen Ordner entpacken (nicht aus dem ZIP
+     heraus starten: Rechtsklick > "Alle extrahieren")
+  2. Doppelklick auf  installa_e_avvia.bat
+  3. Fehlt ffmpeg, wird es automatisch installiert: danach das Fenster
+     schließen und installa_e_avvia.bat erneut starten
+  4. Die Bibliotheken werden installiert (einige Minuten), dann öffnet
+     sich das Programm
+
+Zeigt Windows "Der Computer wurde durch Windows geschützt": auf "Weitere
+Informationen" und dann auf "Trotzdem ausführen" klicken.
+
+Danach genügt ein Doppelklick auf  elv_builder.pyw
+(Tipp: Rechtsklick auf elv_builder.pyw > "Weitere Optionen anzeigen" >
+"Verknüpfung erstellen", die Verknüpfung auf den Desktop ziehen, dann
+Rechtsklick > Eigenschaften > "Anderes Symbol" und elv_builder.ico wählen)
+(installa_e_avvia.bat wird nur beim ersten Mal gebraucht, oder um die
+Bibliotheken zu aktualisieren).
+
+
+3. WAS ES KANN (Menü "Was möchtest du tun")
+-------------------------------------------
+  Untertitel + Video
+      Richtet den Songtext am Audio aus, erstellt SRT und ASS und baut
+      das Video mit Bildern und Karaoke.
+      Benötigt: Titel.mp3, Titel-lyrics.txt, Titel-cover.jpg
+
+  Nur Untertitel (SRT und ASS)
+      Nur die Erkennung, kein Video.
+      Benötigt: Titel.mp3 (oder ein Video Titel.mp4), Titel-lyrics.txt
+
+  Untertitel + Video ohne Text
+      Erstellt SRT und ASS und im selben Durchgang das Video ohne Text.
+      Praktisch für zwei Versionen, oder um die Untertitel vor dem
+      fertigen Video zu korrigieren (z. B. xxx statt Schimpfwörtern) und
+      dann "Video aus vorhandenen Untertiteln" zu nutzen.
+      Benötigt: Titel.mp3, Titel-lyrics.txt, Titel-cover.jpg
+
+  Video aus vorhandenen Untertiteln
+      Baut das Video aus Untertiteln, die du schon hast (früher erstellt
+      oder von Hand korrigiert), ohne Erkennung: wenige Minuten.
+      Benötigt: Titel.mp3, Titel-cover.jpg und eine der Dateien
+      Titel-karaoke.ass, Titel.ass, Titel.srt (in dieser Rangfolge)
+
+  Video ohne Text (Audio + Bilder)
+      Nur überblendete Bilder mit dem Song darunter.
+      Benötigt: Titel.mp3, Titel-cover.jpg
+
+  Untertitel auf ein vorhandenes Video
+      Fügt einem vorhandenen Video Untertitel hinzu (auch hochkant oder
+      mit dem Handy gefilmt). Nutzt vorhandene Untertitel, sonst werden
+      sie aus dem Audio erstellt.
+      Benötigt: Titel.mp4 (oder Titel-video.mp4) und, wenn Untertitel
+      fehlen, Titel-lyrics.txt
+      Zwei Möglichkeiten:
+        - ins Video eingebrannt (Standard): mit Karaoke und Farben,
+          überall sichtbar, aber das Video wird neu kodiert
+        - "Separate Spur": sofort fertig, im Player zuschaltbar, aber nur
+          einfacher Text, und viele soziale Netzwerke ignorieren sie
+
+Das Programm aktiviert nur die Optionen, die der gewählte Modus braucht.
+
+
+4. DATEINAMEN
+-------------
+Im Song-Ordner, mit DEMSELBEN Titel:
+
+  Titel.mp3             das Audio (auch .wav .m4a .flac .ogg)
+  Titel-lyrics.txt      der Songtext, eine Zeile pro Zeile
+  Titel-cover.jpg       das Bild (auch .png .webp)
+  Titel-cover2.jpg …    weitere Bilder, in dieser Reihenfolge überblendet
+  Titel.mp4             ein vorhandenes Video (auch .mov .mkv .webm .avi)
+
+Der Titel muss in allen Dateien identisch sein, Groß- und Kleinschreibung,
+Leerzeichen und Klammern eingeschlossen. Suno-Downloads nutzen dieses
+Schema bereits. Die Endungen -lyrics, -cover, -karaoke, -video bleiben
+unverändert.
+
+Im Songtext:
+  - Tags in eckigen Klammern ([Verse], [Chorus] ...) werden ignoriert
+  - Zeilen entfernen, die nicht gesungen werden (Titel, Notizen, Credits):
+    passt der Text nicht zum Gesang, wird die Synchronisierung schlechter
+
+Erstellte Dateien:
+  Titel.srt                Untertitel, eine Zeile pro Zeile
+  Titel-karaoke.ass        Karaoke mit hervorgehobenem Wort
+  Titel-video.mp4          Video mit Bildern (mit oder ohne Text)
+  Titel-sottotitolato.mp4  vorhandenes Video mit Untertiteln
+
+Untertitel korrigieren (z. B. Wörter zensieren):
+  - SRT oder ASS NACH der Erkennung bearbeiten, nicht die -lyrics-Datei:
+    passt der Text nicht zum Gesang, geht die Synchronisierung verloren
+  - sie öffnen sich mit dem Editor; in der ASS-Datei stehen vor den
+    Wörtern Codes in geschweiften Klammern, z. B. {\k35}Wort oder
+    {\1c&H00D4FF&}Wort: nur das Wort ändern, die Codes lassen
+  - danach "Video aus vorhandenen Untertiteln" (nutzt zuerst
+    Titel-karaoke.ass)
+
+Nützliches Beispiel: zuerst "Video ohne Text" erstellen, das Ergebnis
+prüfen, dann "Untertitel auf ein vorhandenes Video" mit demselben Titel:
+das Programm nimmt Titel-video.mp4 und erstellt Titel-sottotitolato.mp4.
+
+
+5. DAS PROGRAMM BENUTZEN
+------------------------
+  1. "Durchsuchen..." und den Song-Ordner wählen
+  2. Die Liste zeigt die gefundenen Titel und was sie haben (Audio,
+     Video, Songtext, Untertitel, Bilder): die zu verarbeitenden wählen
+  3. Den Modus unter "Was möchtest du tun" wählen
+  4. Die aktiven Optionen einstellen:
+       Modell          small = schnell, medium = empfohlen,
+                       large-v3 = am genauesten, aber langsam
+       Sprache des Songs  Sprache des Textes (it, en, de, es, fr …)
+       Gesang isolieren  verbessert die Synchronisierung (empfohlen)
+       Format          1920x1080 für YouTube, 1080x1920 für Shorts/Reels
+                       (vorhandene Videos behalten ihr Format)
+       Qualität        Entwurf zum Testen, Normal oder Hoch zum
+                       Veröffentlichen
+       Text            Schrift, Größe, Abstand von unten, Farben,
+                       Karaoke-Stil
+  5. "Starten" und den Fortschritt im Feld unten verfolgen
+
+Die Einstellungen bleiben für das nächste Mal gespeichert.
+
+TEXTVORSCHAU
+  "Textvorschau..." öffnet ein Fenster, das den Text auf dem Hintergrund
+  wie im Video zeigt und sich aktualisiert, während du Schrift, Größe,
+  Farben, Abstand von unten, Stil und Format änderst.
+    - Pfeile < >: blättern durch die Bilder des Songs (im Modus
+      "vorhandenes Video" durch einige Einzelbilder des Videos)
+    - "Beispieltext": standardmäßig die erste Zeile der -lyrics-Datei,
+      änderbar
+    - Anzeigen: Grundfarbe / Hervorgehoben / Animation (das hervorgehobene
+      Wort wandert)
+    - "Exakte Vorschau": erzeugt ein echtes Einzelbild mit derselben
+      Engine wie das Video. Die normale Ansicht ist sehr nah dran, aber
+      ungefähr: für die endgültige Wahl der exakten Vorschau vertrauen.
+
+
+ZEIT UND SPEICHERPLATZ
+----------------------
+  - Bei der ERSTEN Verarbeitung mit Erkennung werden auf jedem PC die
+    Modelle heruntergeladen (ca. 1,5 GB mit "medium"): eine ordentliche
+    Verbindung ist nötig. Modi ohne Erkennung laden nichts herunter.
+  - Auf einem PC ohne NVIDIA-Grafikkarte dauert die Erkennung eines
+    Songs von 4-7 Minuten etwa 10-25 Minuten. Das reine Video-Rendering
+    dauert wenige Minuten.
+  - Der Ordner "_separazione" (isolierter Gesang) kann nach der
+    Verarbeitung gelöscht werden.
+
+
+ACHTUNG
+-------
+  - Eine erneute Verarbeitung ÜBERSCHREIBT die erstellten Dateien.
+    Wenn du srt oder ass von Hand korrigiert hast, speichere sie vorher
+    unter anderem Namen oder nutze einen Modus ohne erneute Erkennung.
+  - "Untertitel auf ein vorhandenes Video" mit einer Titel-video.mp4,
+    die schon eingebrannten Text hat, ergibt ein Video mit doppeltem Text.
+  - Das Programm muss geöffnet bleiben, bis "Verarbeitung abgeschlossen"
+    erscheint.
+
+
+HÄUFIGE PROBLEME
+----------------
+  "python wird nicht erkannt..."
+      Python ist nicht installiert oder PATH fehlt: siehe Schritt 1.
+
+  Doppelklick auf elv_builder.pyw und nichts passiert
+      installa_e_avvia.bat starten: wahrscheinlich fehlen die Bibliotheken.
+
+  "Keine Songs gefunden"
+      Die Dateinamen prüfen (Schritt 4).
+
+  Fehler "... fehlt"
+      Die Meldung nennt genau die Datei, die der gewählte Modus braucht.
+
+  Text nicht synchron
+      Prüfen, ob der Text zum Gesang passt, "Gesang isolieren" aktiviert
+      lassen und das Modell large-v3 versuchen.
+
+
+LIZENZ UND CREDITS
+------------------
+ELV Builder - © 2026 Ing. Filippo Barco - GNU GPL-3.0.
+Wer das Programm verändert oder weitergibt, muss den Hinweis auf den Autor
+und dieselbe Lizenz beibehalten.
+
+Erstellt mit: Whisper (OpenAI, MIT), stable-ts (MIT), Demucs (Meta, MIT),
+FFmpeg/libass (LGPL/GPL), Pillow (MIT-CMU), Python und Tcl/Tk.
+Die Bibliotheken werden aus den offiziellen Quellen geladen und sind nicht
+im Paket enthalten.

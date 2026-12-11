@@ -1,0 +1,246 @@
+ELV BUILDER - EASY LYRIC VIDEO BUILDER - ISTRUZIONI
+===================================================
+
+Ideato e realizzato dall'Ing. Filippo Barco.
+© 2026 Ing. Filippo Barco - software libero, licenza GNU GPL-3.0
+(testo completo nel file LICENSE). Fornito così com'è, senza garanzie.
+
+Crea sottotitoli karaoke e lyric video da una canzone (es. scaricata da Suno).
+Funziona su Windows 10 e 11.
+Lingua dell'interfaccia: italiano, inglese, tedesco - menu 🌐 in basso
+nella finestra (al primo avvio segue la lingua di Windows).
+
+
+CONTENUTO DELLA CARTELLA
+------------------------
+  elv_builder.pyw        il programma
+  installa_e_avvia.bat    installazione e primo avvio
+  LEGGIMI.txt             questo file (README_EN.txt inglese, LIESMICH_DE.txt tedesco)
+  AVVERTENZE.md           avvertenze ed esclusione di responsabilità (da leggere)
+  LICENSE                 testo della licenza GNU GPL-3.0
+  elv_logo.png            logo del programma
+  elv_builder.ico         icona, per il collegamento sul desktop
+  elv_builder_settings.json   (compare dopo il primo uso) le tue impostazioni
+
+
+1. INSTALLARE PYTHON (una volta per PC)
+---------------------------------------
+Se Python è già installato, salta al punto 2.
+
+  1. Vai su  https://www.python.org/downloads/
+  2. Clicca il pulsante giallo "Download Python 3.x.x"
+  3. Apri il file scaricato
+  4. IMPORTANTE: nella prima schermata spunta in basso
+        [x] Add python.exe to PATH
+     Se non la spunti, il programma non troverà Python.
+  5. Clicca "Install Now" e attendi la fine
+  6. Se alla fine compare "Disable path length limit", cliccalo
+
+Per verificare: apri il Prompt dei comandi (tasto Windows, scrivi "cmd",
+Invio) e scrivi:  python --version
+Deve comparire la versione, per esempio "Python 3.13.1".
+
+Se Python era già installato ma senza PATH: rilancia l'installer,
+scegli "Modify", poi "Next", e spunta "Add Python to environment variables".
+
+
+2. PRIMA INSTALLAZIONE DEL PROGRAMMA (una volta per PC)
+-------------------------------------------------------
+  1. Estrai lo zip in una cartella qualsiasi (non aprirlo dallo zip:
+     va estratto, tasto destro > "Estrai tutto")
+  2. Doppio clic su  installa_e_avvia.bat
+  3. Se manca ffmpeg, viene installato da solo: alla fine chiudi la
+     finestra e lancia di nuovo installa_e_avvia.bat
+  4. Vengono installate le librerie (qualche minuto), poi si apre
+     il programma
+
+Se Windows mostra "PC protetto da Windows": clicca "Ulteriori
+informazioni" e poi "Esegui comunque".
+
+Dalle volte successive basta il doppio clic su  elv_builder.pyw
+(consiglio: tasto destro su elv_builder.pyw > "Mostra altre opzioni" >
+"Crea collegamento", porta il collegamento sul desktop, poi tasto
+destro > Proprietà > "Cambia icona" e scegli elv_builder.ico)
+(installa_e_avvia.bat serve solo la prima volta, o per aggiornare
+le librerie).
+
+
+3. COSA PUÒ FARE (menu "Cosa vuoi fare")
+----------------------------------------
+  Sottotitoli + video
+      Riconosce il testo sull'audio, crea SRT e ASS e monta il video
+      con immagini e karaoke.
+      Servono: Titolo.mp3, Titolo-lyrics.txt, Titolo-cover.jpg
+
+  Solo sottotitoli (SRT e ASS)
+      Solo il riconoscimento, nessun video.
+      Servono: Titolo.mp3 (oppure un video Titolo.mp4), Titolo-lyrics.txt
+
+  Sottotitoli + video senza testo
+      Crea SRT e ASS e, nello stesso passaggio, il video senza testo.
+      Utile per avere due versioni, o per correggere i sottotitoli prima
+      del montaggio (es. xxx al posto delle parolacce) e poi usare
+      "Video da sottotitoli già pronti".
+      Servono: Titolo.mp3, Titolo-lyrics.txt, Titolo-cover.jpg
+
+  Video da sottotitoli già pronti
+      Monta il video con sottotitoli che hai già (fatti prima o corretti
+      a mano), senza riconoscimento: pochi minuti.
+      Servono: Titolo.mp3, Titolo-cover.jpg e uno tra
+      Titolo-karaoke.ass, Titolo.ass, Titolo.srt (preferiti in quest'ordine)
+
+  Video senza testo (audio + immagini)
+      Solo immagini in dissolvenza con la canzone sotto.
+      Servono: Titolo.mp3, Titolo-cover.jpg
+
+  Sottotitoli su un video esistente
+      Aggiunge i sottotitoli a un video che hai già (anche verticale,
+      anche girato col telefono). Usa i sottotitoli pronti se ci sono,
+      altrimenti li crea dall'audio.
+      Servono: Titolo.mp4 (oppure Titolo-video.mp4) e, se mancano i
+      sottotitoli, Titolo-lyrics.txt
+      Due possibilità:
+        - impressi nel video (predefinito): karaoke e colori compresi,
+          si vedono ovunque, ma il video viene ricodificato
+        - "Traccia separata": istantaneo, attivabile dal lettore, ma
+          solo testo semplice e molti social la ignorano
+
+Il programma attiva solo le opzioni che servono alla modalità scelta.
+
+
+4. NOMI DEI FILE
+----------------
+Nella cartella della canzone, con lo STESSO titolo:
+
+  Titolo.mp3             l'audio (anche .wav .m4a .flac .ogg)
+  Titolo-lyrics.txt      il testo, un verso per riga
+  Titolo-cover.jpg       l'immagine (anche .png .webp)
+  Titolo-cover2.jpg …    altre immagini, in dissolvenza in quest'ordine
+  Titolo.mp4             un video esistente (anche .mov .mkv .webm .avi)
+
+Il titolo deve essere identico in tutti i file, maiuscole, spazi e
+parentesi compresi. I download di Suno usano già questo schema.
+
+Nel testo:
+  - i tag tra parentesi quadre ([Verse], [Chorus] ...) vengono ignorati
+  - togli righe che non vengono cantate (titolo, note, crediti):
+    se il testo non corrisponde al cantato, la sincronizzazione peggiora
+
+File creati:
+  Titolo.srt                sottotitoli, un verso per riga
+  Titolo-karaoke.ass        karaoke con la parola evidenziata
+  Titolo-video.mp4          video con immagini (con o senza testo)
+  Titolo-sottotitolato.mp4  video esistente con i sottotitoli
+
+Correggere i sottotitoli (es. censurare parole):
+  - correggi SRT o ASS DOPO il riconoscimento, non il file -lyrics:
+    se il testo non corrisponde al cantato la sincronizzazione salta
+  - si aprono col Blocco note; nell'ASS le parole sono precedute da
+    codici tra graffe, es. {\k35}parola o {\1c&H00D4FF&}parola:
+    cambia solo la parola, lascia i codici
+  - poi "Video da sottotitoli già pronti" (usa per primo
+    Titolo-karaoke.ass)
+
+Esempio utile: fai prima "Video senza testo", controlla il risultato,
+poi "Sottotitoli su un video esistente" sullo stesso titolo: il
+programma prende Titolo-video.mp4 e crea Titolo-sottotitolato.mp4.
+
+
+5. USARE IL PROGRAMMA
+---------------------
+  1. "Sfoglia..." e scegli la cartella della canzone
+  2. Nell'elenco compaiono i titoli trovati, con quello che hanno
+     (audio, video, testo, sottotitoli, immagini): seleziona quelli
+     da elaborare
+  3. Scegli la modalità in "Cosa vuoi fare"
+  4. Regola le opzioni attive:
+       Modello        small = veloce, medium = consigliato,
+                      large-v3 = più preciso ma lento
+       Lingua del brano  lingua del testo cantato (it, en, de, es, fr …)
+       Isola la voce  migliora la sincronizzazione (consigliato)
+       Formato        1920x1080 per YouTube, 1080x1920 per Shorts/Reels
+                      (sui video esistenti resta quello originale)
+       Qualità        Bozza per provare, Normale o Alta per pubblicare
+       Testo          font, dimensione, distanza dal basso, colori,
+                      stile karaoke
+  5. "Avvia" e segui l'avanzamento nel riquadro in basso
+
+Le impostazioni restano salvate per la volta successiva.
+
+ANTEPRIMA DEL TESTO
+  "Anteprima testo..." apre una finestra che mostra il testo sullo
+  sfondo come nel video, e si aggiorna mentre cambi font, dimensione,
+  colori, distanza dal basso, stile e formato.
+    - frecce < >: scorrono le immagini della canzone (nella modalità
+      "su un video esistente" scorrono alcuni fotogrammi del video)
+    - "Testo di prova": di default il primo verso del file -lyrics,
+      modificabile
+    - Mostra: Colore base / Evidenziato / Animazione (la parola
+      evidenziata avanza)
+    - "Anteprima esatta": crea un fotogramma vero con lo stesso motore
+      del video. La vista normale è molto vicina ma indicativa: per la
+      scelta finale fidati di quella esatta.
+
+
+TEMPI E SPAZIO
+--------------
+  - Alla PRIMA elaborazione con riconoscimento su ogni PC vengono
+    scaricati i modelli (circa 1,5 GB con "medium"): serve una
+    connessione decente. Le modalità senza riconoscimento non
+    scaricano nulla.
+  - Su un PC senza scheda video NVIDIA, il riconoscimento di un brano
+    di 4-7 minuti richiede indicativamente 10-25 minuti. Il solo
+    montaggio video pochi minuti.
+  - La cartella "_separazione" (voce isolata) si può cancellare
+    dopo l'elaborazione.
+
+
+ATTENZIONE
+----------
+  - Rielaborare SOVRASCRIVE i file creati.
+    Se hai corretto l'srt o l'ass a mano, salvalo prima con un altro
+    nome, oppure usa una modalità che non rifà il riconoscimento.
+  - "Sottotitoli su un video esistente" su un Titolo-video.mp4 che ha
+    già il testo impresso produce un video con il testo due volte.
+  - Il programma deve restare aperto fino al messaggio
+    "Elaborazione completata".
+
+
+PROBLEMI COMUNI
+---------------
+  "python non è riconosciuto..."
+      Python non è installato o manca il PATH: vedi punto 1.
+
+  Doppio clic su elv_builder.pyw e non succede nulla
+      Lancia installa_e_avvia.bat: probabilmente mancano le librerie.
+
+  "Nessuna canzone trovata"
+      Controlla i nomi dei file (punto 4).
+
+  Errore "Manca ..."
+      Il messaggio dice esattamente quale file serve per la modalità
+      scelta.
+
+  Testo fuori sincrono
+      Verifica che il testo corrisponda al cantato, tieni attivo
+      "Isola la voce" e prova il modello large-v3.
+
+
+AGGIORNARE DA "KARAOKE SUNO"
+----------------------------
+ELV Builder è il nuovo nome di Karaoke Suno. Sostituisci i file nella cartella del
+programma: le impostazioni salvate (karaoke_settings.json) vengono lette
+automaticamente al primo avvio e poi salvate in elv_builder_settings.json.
+karaoke_suno.pyw si può cancellare.
+
+
+LICENZA E CREDITS
+-----------------
+ELV Builder - © 2026 Ing. Filippo Barco - GNU GPL-3.0.
+Chi modifica o ridistribuisce il programma deve mantenere l'indicazione
+dell'autore e la stessa licenza.
+
+Realizzato con: Whisper (OpenAI, MIT), stable-ts (MIT), Demucs (Meta, MIT),
+FFmpeg/libass (LGPL/GPL), Pillow (MIT-CMU), Python e Tcl/Tk.
+Le librerie vengono scaricate dalle fonti ufficiali e non sono incluse
+nel pacchetto.
